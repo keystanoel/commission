@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Airtel Money Commission Workspace</title>
+<meta name="claude:search" content="Commission workspace for a multi-branch Airtel Money agency. Capture and import transactions, match them to commission rule bands, reconcile daily balances, generate monthly statements, rank branches, run reports, manage team access and review an audit trail. A red dashboard-style business app with roles for owner, manager and staff.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6f8;--card:#fff;--tx:#1c1c22;--mut:#6b6b78;--line:#e4e4ea;--ac:#e60012;--acs:#fde8ea;--ok:#12805c;--er:#c81e1e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121216;--card:#1c1c22;--tx:#f1f1f4;--mut:#9a9aa8;--line:#2e2e38;--acs:#3a1418;--ok:#3ecf9e;--er:#ff6b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121216;--card:#1c1c22;--tx:#f1f1f4;--mut:#9a9aa8;--line:#2e2e38;--acs:#3a1418;--ok:#3ecf9e;--er:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#e60012,#9c000c);color:#fff;padding:18px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;box-shadow:0 4px 18px rgba(230,0,18,.25)}
+.logo{width:42px;height:42px;border-radius:12px;background:#ffffff26;display:grid;place-items:center;font-size:20px;font-weight:700}
+header h1{font-size:17px;margin:0}header small{opacity:.85;display:block;font-size:12px}
+.hr{display:flex;gap:8px;align-items:center}.hr select{background:#ffffff22;color:#fff;border-color:#ffffff55;max-width:210px}.hr option{color:#000}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);padding:6px 10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{border:0;background:none;color:var(--mut);padding:8px 12px;border-radius:8px;font:inherit;white-space:nowrap;cursor:pointer}
+nav button.on{background:var(--acs);color:var(--ac);font-weight:600}nav button:hover{background:var(--acs)}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.grid .card{margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px}.two .card{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+.kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.ic{width:36px;height:36px;border-radius:10px;background:var(--acs);display:grid;place-items:center;font-size:18px;margin-bottom:8px}
+.kpi b{display:block;font-size:21px;margin-top:2px}.kpi span{color:var(--mut);font-size:12px}
+h2{font-size:16px;margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);min-width:0}
+textarea{width:100%}.row input,.row select{flex:1 1 140px}
+button{transition:.15s}button.b{background:var(--ac);color:#fff;border:0;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}button.b:hover{filter:brightness(1.12)}
+button.g{background:none;border:1px solid var(--line);color:var(--tx);padding:5px 10px;border-radius:8px;font:inherit;cursor:pointer}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card)}
+tr:hover td{background:var(--acs)}
+.pill{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;display:inline-block}
+.Matched,.Final{background:#d9f5ea;color:#0b6b4b}.Needsreview,.Draft{background:#fdf0d5;color:#8a5a00}.Unmatched,.Difference{background:#fde0e0;color:#a31515}.Awaitingentry,.Pending,.Applied,.Cancelled{background:#e8e8ee;color:#444}
+.br{margin-bottom:12px}.br>div:first-child{display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;background:var(--acs);border-radius:6px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac);transition:width .4s}
+.mut{color:var(--mut);font-size:13px}.er{color:var(--er);font-size:13px}.mp{padding:8px 0}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:12px"><div class="logo">%</div><div><h1>Commission Workspace</h1><small>Airtel Money · multi-branch agency</small></div></div><div class="hr"><select id="who" title="Signed in as"></select><button class="g" data-a="th" style="color:#fff;border-color:#ffffff88">Theme</button></div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+var TY=["AGNTFLTOUT","AGNTFLTIN","INTRAC2C","C2CSL"],SV={AGNTFLTOUT:"Load Agent",AGNTFLTIN:"Offload",INTRAC2C:"Agent same Level",C2CSL:"Agent Self within franchisee"};
+var NAV={owner:["Dashboard","Transactions","Daily","Statements","Rankings","Reports","Rules","Branches","Team","Audit"],manager:["Dashboard","Transactions","Daily","Statements","Rankings","Reports","Audit"],staff:["Dashboard","Transactions","Daily"]};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function r2(n){return Math.round(n*100)/100}
+function m2(n){return Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fn(n){return Number(n).toLocaleString("en-US")}
+function mwk(n){return"MWK "+fn(Math.round(n))}
+function today(){return new Date().toISOString().slice(0,10)}
+function ago(n){return new Date(Date.now()-n*864e5).toISOString().slice(0,10)}
+var K="cf1",S=null,P="Dashboard",F={q:"",b:"",t:"",s:""},LG={a:"",q:""},pg=0,ADD=null,IMP=false,SEL={},CF=null,ED=null,MSG="",PR={f:ago(29),t:today()},PD={f:ago(13),t:today()};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function lab(r){return fn(r.min)+"–"+fn(r.max)+" · "+r.pct+"%"+(r.fix?" + "+fn(r.fix):"")}
+function calc(t,a){var c=S.rules.filter(function(r){return r.type==t&&a>=r.min&&a<=r.max});if(c.length==1)return{status:"Matched",exp:r2(a*c[0].pct/100+c[0].fix),rule:lab(c[0])};return{status:c.length?"Needs review":"Unmatched",exp:0,rule:""}}
+function setRules(a){S.rules=a.map(function(r,i){return{id:i+1,type:r[0],min:r[1],max:r[2],fix:r[3],pct:r[4]}})}
+function recalc(){S.tx.forEach(function(x){Object.assign(x,calc(x.type,x.amount))})}
+function bro(c){return S.br.filter(function(b){return b.code==c})[0]}
+function bn(c){var b=bro(c);return b?b.name:c}
+function U(){return S.users[S.me]}
+function own(){return U().role=="owner"}
+function vb(){return own()?S.br.map(function(b){return b.code}):[U().br]}
+function vt(){var v=vb();return S.tx.filter(function(x){return v.indexOf(x.br)>-1})}
+function va(){var r=U().role;return r=="owner"?S.audit:r=="manager"?S.audit.filter(function(x){return x.br==U().br}):[]}
+function log(act,ent,ref,br,d){S.audit.unshift({t:new Date().toISOString().slice(0,16).replace("T"," "),a:U().n,r:U().role,act:act,ent:ent,ref:ref||"",br:br||"",d:d||""});S.audit=S.audit.slice(0,500)}
+function dayExp(d,b){var s=0;S.tx.forEach(function(x){if(x.date==d&&x.br==b)s+=x.exp});return r2(s)}
+function prevBal(d,b){var best="",v=0;Object.keys(S.bal).forEach(function(k){var p=k.split("|");if(p[1]==b&&p[0]<d&&p[0]>best){best=p[0];v=S.bal[k].rb}});return v}
+function agg(l){var a={n:0,v:0,c:0,m:0};l.forEach(function(x){a.n++;a.v+=x.amount;a.c+=x.exp;if(x.status=="Matched")a.m++});a.c=r2(a.c);return a}
+function rank(l){return vb().map(function(b){var a=agg(l.filter(function(x){return x.br==b}));a.b=b;return a}).sort(function(x,y){return y.c-x.c})}
+function inP(x){return x.date>=PR.f&&x.date<=PR.t}
+function nextRef(){var m=1000;S.tx.forEach(function(x){var k=/^TX(\d+)$/.exec(x.id);if(k&&+k[1]>m)m=+k[1]});return"TX"+(m+1)}
+function seed(){
+S={rules:[],br:[],tx:[],bal:{},st:[],inv:[],audit:[],me:0,users:[{n:"Noel Kakhobwe",role:"owner",br:""},{n:"Chikondi Banda",role:"manager",br:"LLW"},{n:"Mercy Phiri",role:"staff",br:"LLW"},{n:"Peter Mwale",role:"manager",br:"BLZ"}]};
+resetRules();
+[["Lilongwe","LLW","Area 3"],["Blantyre","BLZ","Limbe"],["Mzuzu","MZU","Town centre"]].forEach(function(b,i){var nums={};TY.forEach(function(t,j){nums[t]="099"+(1100100+i*1000+j)});S.br.push({name:b[0],code:b[1],loc:b[2],mgr:"",nums:nums})});
+var s=11;for(var i=0;i<36;i++){s=(s*9301+49297)%233280;var br=S.br[i%3],t=TY[(i*5+(i>>2))%4],a=i==5?50:1000+Math.round(s/233280*7e5/500)*500;var o={id:"TX"+(1001+i),date:ago(i%24),br:br.code,type:t,num:br.nums[t],amount:a,staff:"Seed"};Object.assign(o,calc(t,a));S.tx.push(o)}
+["LLW","BLZ"].forEach(function(b,bi){var pb=0;for(var d=8;d>=5;d--){var dt=ago(d),ex=dayExp(dt,b),df=(bi==1&&d==6)?150:0,rb=r2(pb+ex+df);S.bal[dt+"|"+b]={rc:r2(ex+df),rb:rb,cm:df?"Airtel paid 150 more than expected":"",by:"Seed"};pb=rb}})}
+function resetRules(){setRules([["AGNTFLTIN",100,2e7,0,0.4],["AGNTFLTOUT",100,199999,0,0.25],["AGNTFLTOUT",200000,299999,0,0.2],["AGNTFLTOUT",300000,399999,0,0.18],["AGNTFLTOUT",400000,2e7,0,0.15],["INTRAC2C",100,2e7,0,0.4],["C2CSL",100,2e7,0,0.25]])}
+function pl(s){return'<span class="pill '+s.replace(/ /g,"")+'">'+s+'</span>'}
+function T(h,rows){return'<div class="sc"><table><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join("")+'</tr>'+rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>'}
+function bar(a,v,mx,t){return'<div class="br"><div><span>'+a+'</span><b>'+t+'</b></div><div class="bar"><i style="width:'+(mx?v/mx*100:0)+'%"></i></div></div>'}
+function kp(i,l,v){return'<div class="card kpi"><div class="ic">'+i+'</div><span>'+l+'</span><b>'+v+'</b></div>'}
+function op(a,sel,ph){return(ph!=null?'<option value="">'+ph+'</option>':"")+a.map(function(x){var v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return'<option value="'+esc(v)+'"'+(v==sel?" selected":"")+'>'+esc(l)+'</option>'}).join("")}
+function SO(){return TY.map(function(t){return[t,t+" · "+SV[t]]})}
+function BO(){return S.br.map(function(b){return[b.code,b.name]})}
+function per(){return'<div class="row"><label class="mut">From</label><input id="pf" type="date" value="'+PR.f+'"><label class="mut">To</label><input id="pt" type="date" value="'+PR.t+'"></div>'}
+function pDash(){var m=today().slice(0,7),l=vt().filter(function(x){return x.date.slice(0,7)==m}),A=agg(l),au=va().slice(0,6);
+return'<div class="grid">'+kp("💰","Month volume",mwk(A.v))+kp("📈","Expected commission",mwk(A.c))+kp("🧾","Transactions",A.n)+kp("⚠️","Need attention",A.n-A.m)+'</div>'+
+'<div class="two"><div class="card"><h2>Reconciliation by status</h2>'+["Matched","Needs review","Unmatched"].map(function(s){var c=l.filter(function(x){return x.status==s}).length;return bar(s,c,A.n,c)}).join("")+'</div><div class="card"><h2>Service mix</h2>'+TY.map(function(t){var c=agg(l.filter(function(x){return x.type==t})).c;return bar(SV[t],c,A.c,mwk(c))}).join("")+'</div></div>'+
+'<div class="two"><div class="card"><h2>Branch ranking</h2>'+rank(l).slice(0,3).map(function(r,i){return bar((i+1)+". "+esc(bn(r.b)),r.c,A.c,mwk(r.c))}).join("")+'</div><div class="card"><h2>Recent activity</h2>'+(U().role=="staff"?'<p class="mut">Activity is shown to managers and owners.</p>':au.length?au.map(function(x){return'<div class="mut" style="margin-bottom:6px"><b>'+esc(x.act)+'</b> · '+esc(x.ent)+' '+esc(x.ref)+' · '+esc(x.a)+' · '+x.t+'</div>'}).join(""):'<p class="mut">Nothing yet.</p>')+'</div></div>'}
+function ftx(){var q=F.q.toLowerCase();return vt().filter(function(x){return(!q||x.id.toLowerCase().indexOf(q)>-1||x.num.indexOf(q)>-1)&&(!F.b||x.br==F.b)&&(!F.t||x.type==F.t)&&(!F.s||x.status==F.s)}).sort(function(a,b){return b.date.localeCompare(a.date)||b.id.localeCompare(a.id)})}
+function pTx(){var l=ftx(),pages=Math.max(1,Math.ceil(l.length/25));if(pg>=pages)pg=pages-1;var v=l.slice(pg*25,pg*25+25),ns=Object.keys(SEL).length,adm=U().role!="staff",ex=ADD&&ADD!="new"?S.tx.filter(function(x){return x.id==ADD})[0]:null;
+var form=ADD?'<div class="card"><h2>'+(ex?"Edit":"Capture")+' transaction</h2><div class="row">'+(own()?'<select id="cb">'+op(BO(),ex?ex.br:"","Branch")+'</select>':'<span class="mut">Branch: '+esc(bn(U().br))+'</span>')+'<select id="ct">'+op(SO(),ex?ex.type:"","Service")+'</select><input id="ca" type="number" min="1" placeholder="Amount (MWK)" value="'+(ex?ex.amount:"")+'"><input id="cd" type="date" value="'+(ex?ex.date:today())+'"><input id="cr" placeholder="Reference (auto if blank)" value="'+(ex?esc(ex.id):"")+'"></div><div id="mp" class="mp mut">Choose a service and amount to preview the rule match.</div><button class="b" data-a="sv">Save</button> <button class="g" data-a="tb">Cancel</button> <span class="er" id="er"></span></div>':"";
+var imp=IMP?'<div class="card"><h2>Import CSV</h2><p class="mut">Columns: reference, date (YYYY-MM-DD), branch, service, amount. Up to 2,000 rows; branch by name or code, service by code or name.</p><textarea id="it" rows="5" placeholder="reference,date,branch,service,amount"></textarea><p><button class="b" data-a="imp">Import</button> <button class="g" data-a="ti">Close</button></p><div class="mut">'+MSG+'</div></div>':"";
+return'<div class="row"><input id="fq" placeholder="Search reference or number" value="'+esc(F.q)+'">'+(own()?'<select id="fb">'+op(BO(),F.b,"All branches")+'</select>':"")+'<select id="ft">'+op(SO(),F.t,"All services")+'</select><select id="fs">'+op(["Matched","Needs review","Unmatched"],F.s,"All statuses")+'</select><button class="b" data-a="tb">+ Capture</button><button class="g" data-a="ti">Import</button></div>'+form+imp+
+'<div class="card"><div class="mut" style="margin-bottom:8px">'+l.length+' transactions · '+mwk(agg(l).v)+' · expected '+mwk(agg(l).c)+' <button class="g" data-a="cp" data-k="tx">Copy CSV</button>'+(adm&&ns?' <button class="g" data-a="bd" style="color:var(--er)">'+(CF=="bulk"?"Confirm delete "+ns:"Delete selected ("+ns+")")+'</button>':"")+'</div>'+
+T([adm?'<input type="checkbox" data-a="sall"'+(v.length&&v.every(function(x){return SEL[x.id]})?" checked":"")+'>':"","Ref","Date","Branch","Service","Number","Amount","Expected","Status","Band",""],v.map(function(x){return[adm?'<input type="checkbox" data-a="sel" data-id="'+esc(x.id)+'"'+(SEL[x.id]?" checked":"")+'>':"",esc(x.id),x.date,esc(bn(x.br)),SV[x.type],x.num,fn(x.amount),m2(x.exp),pl(x.status),esc(x.rule||"–"),adm?'<button class="g" data-a="ed" data-id="'+esc(x.id)+'">Edit</button> <button class="g" data-a="dl" data-id="'+esc(x.id)+'">'+(CF==x.id?"Sure?":"Delete")+'</button>':""]}))+
+'<div class="row" style="margin-top:10px"><button class="g" data-a="pg" data-d="-1">‹ Prev</button><span class="mut">Page '+(pg+1)+' of '+pages+'</span><button class="g" data-a="pg" data-d="1">Next ›</button></div></div>'}
+function dRows(){var o=[];for(var t=Date.parse(PD.t),n=0;t>=Date.parse(PD.f)&&n<62;t-=864e5,n++){var d=new Date(t).toISOString().slice(0,10);vb().forEach(function(b){var ex=dayExp(d,b),c=S.tx.filter(function(x){return x.date==d&&x.br==b}).length,e=S.bal[d+"|"+b];if(!c&&!e)return;var eb=r2(prevBal(d,b)+ex),r={d:d,b:b,c:c,ex:ex,eb:eb,e:e};if(e){r.dc=r2(e.rc-ex);r.db=r2(e.rb-eb);r.s=Math.abs(r.dc)<=.01&&Math.abs(r.db)<=.01?"Matched":"Difference"}else r.s="Awaiting entry";o.push(r)})}return o}
+function pDaily(){var R=dRows(),mg=U().role!="staff",ts={ex:0,rc:0,df:0},ec="";R.forEach(function(r){ts.ex+=r.ex;if(r.e){ts.rc+=r.e.rc;ts.df+=r.dc}});
+if(ED){var e=S.bal[ED.d+"|"+ED.b]||{},ex=dayExp(ED.d,ED.b),eb=r2(prevBal(ED.d,ED.b)+ex);ec='<div class="card"><h2>Daily figures · '+esc(bn(ED.b))+' · '+ED.d+'</h2><p class="mut">Expected commission '+m2(ex)+' · expected balance '+m2(eb)+'</p><div class="row"><input id="dr" type="number" step="0.01" placeholder="Reported commission" value="'+(e.rc!=null?e.rc:"")+'"><input id="db" type="number" step="0.01" placeholder="Reported balance" value="'+(e.rb!=null?e.rb:"")+'"><input id="dm" placeholder="Comment (required if there is a difference)" value="'+esc(e.cm||"")+'"></div><button class="b" data-a="ds">Save day</button> <button class="g" data-a="dc">Cancel</button> <span class="er" id="er"></span></div>'}
+return ec+'<div class="card"><h2>Daily commission</h2><div class="row"><label class="mut">From</label><input id="pdf" type="date" value="'+PD.f+'"><label class="mut">To</label><input id="pdt" type="date" value="'+PD.t+'"></div><p class="mut">Expected '+m2(ts.ex)+' · reported '+m2(ts.rc)+' · difference '+m2(ts.df)+' (entered days only)</p>'+
+T(["Date","Branch","Txns","Expected comm.","Reported comm.","Diff.","Expected bal.","Reported bal.","Diff.","Status",""],R.map(function(r){var e=r.e;return[r.d,esc(bn(r.b)),r.c,m2(r.ex),e?m2(e.rc):"–",e?m2(r.dc):"–",m2(r.eb),e?m2(e.rb):"–",e?m2(r.db):"–",pl(r.s),mg?'<button class="g" data-a="de" data-d="'+r.d+'" data-b="'+r.b+'">'+(e?"Edit":"Enter")+'</button>':""]}))+'</div>'}
+function pStat(){var l=S.st.filter(function(s){return vb().indexOf(s.b)>-1}).sort(function(a,b){return b.id.localeCompare(a.id)}),o=own();
+return(o?'<div class="card"><h2>Generate statements</h2><div class="row"><input id="sm" type="month" value="'+today().slice(0,7)+'"><button class="b" data-a="gs" style="flex:0 0 auto">Generate / refresh drafts</button></div><p class="mut">Drafts refresh on regeneration; finalised statements are locked. Reported commission comes from the daily reconciliation.</p></div>':"")+
+'<div class="card"><h2>Monthly statements</h2>'+T(["Month","Branch","Txns","Value","Expected","Match rate","Reported","Difference","Status",""],l.map(function(s){return[s.m,esc(bn(s.b)),s.n,mwk(s.v),m2(s.ex),s.rate+"%",m2(s.rc),m2(s.df),pl(s.status),o&&s.status=="Draft"?'<button class="g" data-a="fs" data-id="'+s.id+'">Finalise</button>':""]}))+'</div>'}
+function pRank(){var l=vt().filter(inP);return per()+'<div class="card"><h2>Branch rankings</h2>'+T(["#","Branch","Txns","Volume","Expected commission","Accuracy"],rank(l).map(function(r,i){return[i+1,esc(bn(r.b)),r.n,mwk(r.v),m2(r.c),(r.n?Math.round(r.m/r.n*1000)/10:0)+"%"]}))+'</div>'}
+function pRep(){var l=vt().filter(inP),A=agg(l),nums={};l.forEach(function(x){var k=x.br+"|"+x.type+"|"+x.num;(nums[k]=nums[k]||[]).push(x)});
+return per()+'<div class="grid">'+kp("🧾","Transactions",A.n)+kp("💰","Volume",mwk(A.v))+kp("📈","Expected commission",mwk(A.c))+kp("✅","Match rate",(A.n?Math.round(A.m/A.n*1000)/10:0)+"%")+'</div><div class="card"><h2>Per service</h2>'+T(["Service","Txns","Volume","Expected"],TY.map(function(t){var a=agg(l.filter(function(x){return x.type==t}));return[SV[t],a.n,mwk(a.v),m2(a.c)]}))+'</div><div class="card"><h2>Per branch</h2>'+T(["Branch","Txns","Volume","Expected"],vb().map(function(b){var a=agg(l.filter(function(x){return x.br==b}));return[esc(bn(b)),a.n,mwk(a.v),m2(a.c)]}))+'</div><div class="card"><h2>Per service number</h2>'+T(["Branch","Service","Number","Txns","Volume","Expected"],Object.keys(nums).sort().map(function(k){var p=k.split("|"),a=agg(nums[k]);return[esc(bn(p[0])),SV[p[1]],p[2],a.n,mwk(a.v),m2(a.c)]}))+'<p><button class="g" data-a="cp" data-k="rep">Copy period transactions as CSV</button></p></div>'}
+function pRules(){var rs=S.rules.slice().sort(function(a,b){return a.type.localeCompare(b.type)||a.min-b.min});
+return'<div class="card"><h2>Commission bands</h2>'+T(["Service","Start","End","Fixed","Rate %"],rs.map(function(r){return[r.type+" · "+SV[r.type],fn(r.min),fn(r.max),fn(r.fix),r.pct]}))+'<p class="mut">A transaction matches when the service fits and the amount is inside a band (inclusive). One band applies automatically, several set Needs review, none sets Unmatched.</p></div><div class="card"><h2>Match preview</h2><div class="row"><select id="xt">'+op(SO(),"","Service")+'</select><input id="xa" type="number" placeholder="Amount"></div><div id="xp" class="mut">Choose a service and amount.</div></div><div class="card"><h2>Import rules (replaces the whole set)</h2><textarea id="rt" rows="4" placeholder="service_type,start_range,end_range,fixed_commission,pct_commission"></textarea><p><button class="b" data-a="ri">Import and recalculate</button> <button class="g" data-a="rr">Restore supplied schedule</button> <span class="er" id="er"></span></p></div>'}
+function pBr(){return'<div class="card"><h2>Add branch</h2><div class="row"><input id="bn" placeholder="Name"><input id="bc" placeholder="Code (e.g. ZBA)"><input id="bl" placeholder="Location"><input id="bm" placeholder="Manager"></div><div class="row">'+TY.map(function(t,i){return'<input id="n'+i+'" inputmode="numeric" maxlength="10" placeholder="'+SV[t]+' number">'}).join("")+'</div><button class="b" data-a="ba">Add branch</button> <span class="er" id="er"></span></div><div class="card"><h2>Branch register</h2>'+T(["Branch","Code","Location","Manager","Service numbers","Txns",""],S.br.map(function(b){return[esc(b.name),esc(b.code),esc(b.loc),esc(b.mgr||"–"),TY.map(function(t){return SV[t]+": "+b.nums[t]}).join("<br>"),S.tx.filter(function(x){return x.br==b.code}).length,'<button class="g" data-a="bx" data-id="'+b.code+'">'+(CF==b.code?"Sure?":"Delete")+'</button>']}))+'</div>'}
+function pTeam(){return'<div class="card"><h2>Invite a person</h2><div class="row"><input id="ie" type="email" placeholder="Email"><select id="ir">'+op(["manager","staff","owner"],"manager")+'</select><select id="ib">'+op(BO(),"","Branch")+'</select><button class="b" data-a="ia" style="flex:0 0 auto">Invite</button></div><span class="er" id="er"></span></div><div class="card"><h2>Invitations</h2>'+T(["Email","Role","Branch","Status","By",""],S.inv.map(function(v){return[esc(v.email),v.role,esc(v.br?bn(v.br):"All"),pl(v.status),esc(v.by),v.status=="Pending"?'<button class="g" data-a="is" data-id="'+v.id+'">Simulate first sign-in</button> <button class="g" data-a="ic" data-id="'+v.id+'">Cancel</button>':""]}))+'</div><div class="card"><h2>People</h2>'+T(["Name","Role","Branch"],S.users.map(function(u){return[esc(u.n),u.role,esc(u.br?bn(u.br):"All")]}))+'</div>'}
+function fau(){return va().filter(function(x){return(!LG.a||x.act==LG.a)&&(!LG.q||JSON.stringify(x).toLowerCase().indexOf(LG.q.toLowerCase())>-1)})}
+function pAud(){return'<div class="card"><h2>Audit trail</h2><div class="row"><select id="fa">'+op(["Capture","Edit","Delete","Import","Rules","Daily","Statement","Access","Branch"],LG.a,"All actions")+'</select><input id="fl" placeholder="Search" value="'+esc(LG.q)+'"><button class="g" data-a="cp" data-k="aud" style="flex:0 0 auto">Copy CSV</button></div>'+T(["When","Person","Role","Action","Entity","Ref","Branch","Details"],fau().slice(0,100).map(function(x){return[x.t,esc(x.a),x.r,x.act,esc(x.ent),esc(x.ref),esc(x.br),esc(x.d)]}))+'<p class="mut">Showing the latest 100 matching entries.</p></div>'}
+var PG={Dashboard:pDash,Transactions:pTx,Daily:pDaily,Statements:pStat,Rankings:pRank,Reports:pRep,Rules:pRules,Branches:pBr,Team:pTeam,Audit:pAud};
+function draw(){var N=NAV[U().role];if(N.indexOf(P)<0)P="Dashboard";$("nav").innerHTML=N.map(function(t){return'<button data-a="nav" data-p="'+t+'" class="'+(t==P?"on":"")+'">'+t+'</button>'}).join("");
+$("who").innerHTML=S.users.map(function(u,i){return'<option value="'+i+'"'+(i==S.me?" selected":"")+'>'+esc(u.n)+" · "+u.role+(u.br?" · "+u.br:"")+'</option>'}).join("");
+var a=document.activeElement,f=a&&a.id,p=a&&a.selectionStart;$("app").innerHTML=PG[P]();if(f&&/^f[a-z]$/.test(f)){var e=$(f);if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}}}
+function done(){save();draw()}
+function err(m){var e=$("er");if(e)e.textContent=m}
+function prev(t,a,el){var h="Choose a service and amount to preview the rule match.";if(t&&a>0){var c=S.rules.filter(function(r){return r.type==t&&a>=r.min&&a<=r.max}).length,r=calc(t,a);h=pl(r.status)+" · "+c+" candidate band"+(c==1?"":"s")+" · expected "+m2(r.exp)+(r.rule?" · "+esc(r.rule):"")}$(el).innerHTML=h}
+function parse(t){var L=t.trim().split(/\r?\n/),h=L[0].split(",").map(function(s){return s.trim().toLowerCase()});return{n:L.length-1,r:L.slice(1,2001).map(function(l){var c=l.split(","),o={};h.forEach(function(k,i){o[k]=(c[i]||"").trim()});return o})}}
+function g(o,k){for(var i=0;i<k.length;i++)if(o[k[i]])return o[k[i]];return""}
+function doImp(){var p=parse($("it").value),ok=0,rj=[];if(p.n>2000)rj.push("Only the first 2,000 of "+p.n+" rows were read.");
+p.r.forEach(function(o,i){var n="Row "+(i+2)+": ",bs=g(o,["branch","branch_code"]).toLowerCase(),br=S.br.filter(function(b){return(b.code.toLowerCase()==bs||b.name.toLowerCase()==bs)&&vb().indexOf(b.code)>-1})[0],sv=g(o,["service","service_type","type"]).toLowerCase(),ty=TY.filter(function(t){return t.toLowerCase()==sv||SV[t].toLowerCase()==sv})[0],am=+g(o,["amount"]),dt=g(o,["date"])||today(),rf=g(o,["reference","ref"])||nextRef();
+if(!br){rj.push(n+"unknown branch");return}if(!ty){rj.push(n+"unknown service");return}if(!(am>0)){rj.push(n+"invalid amount");return}if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)){rj.push(n+"date must be YYYY-MM-DD");return}if(S.tx.some(function(x){return x.id==rf})){rj.push(n+"duplicate reference "+rf);return}
+var t={id:rf,date:dt,br:br.code,type:ty,num:br.nums[ty],amount:am,staff:U().n};Object.assign(t,calc(ty,am));S.tx.push(t);ok++});
+log("Import","Transaction","",own()?"":U().br,ok+" imported, "+rj.length+" rejected");MSG="<b>"+ok+" imported, "+rj.length+" rejected.</b><br>"+rj.slice(0,30).map(esc).join("<br>");done()}
+function doRules(){var p=parse($("rt").value),m={},o=[];p.r.forEach(function(r){var t=g(r,["service_type","service","type"]),a=+g(r,["start_range","start","from"]),b=+g(r,["end_range","end","to"]),f=+g(r,["fixed_commission","fixed","fix"])||0,c=+g(r,["pct_commission","pct","rate","percentage"])||0,k=[t,a,b,f,c].join("|");if(TY.indexOf(t)<0||!(b>=a)||m[k])return;m[k]=1;o.push([t,a,b,f,c])});
+if(!o.length)return err("No valid rules found. Check the header and service codes.");setRules(o);recalc();log("Rules","Rules","",""," "+o.length+" bands imported, transactions recalculated");done()}
+function genSt(m){S.br.forEach(function(b){var id=m+"|"+b.code,old=S.st.filter(function(s){return s.id==id})[0];if(old&&old.status=="Final")return;var A=agg(S.tx.filter(function(x){return x.br==b.code&&x.date.slice(0,7)==m})),rc=0,ex=0;Object.keys(S.bal).forEach(function(k){var p=k.split("|");if(p[1]==b.code&&p[0].slice(0,7)==m){rc+=S.bal[k].rc;ex+=dayExp(p[0],b.code)}});var o={id:id,m:m,b:b.code,n:A.n,v:A.v,ex:A.c,rate:A.n?Math.round(A.m/A.n*1000)/10:0,rc:r2(rc),df:r2(rc-ex),status:"Draft"};if(old)S.st[S.st.indexOf(old)]=o;else S.st.push(o)});log("Statement","Statement",m,"","Drafts generated or refreshed")}
+function csvOf(k){var q=function(s){return'"'+String(s).replace(/"/g,'""')+'"'},tx=function(l){return"reference,date,branch,service,number,amount,expected,status,band\n"+l.map(function(x){return[x.id,x.date,x.br,x.type,x.num,x.amount,x.exp,x.status,q(x.rule)].join(",")}).join("\n")};
+if(k=="tx")return tx(ftx());if(k=="rep")return tx(vt().filter(inP));return"when,person,role,action,entity,ref,branch,details\n"+fau().map(function(x){return[x.t,q(x.a),x.r,x.act,q(x.ent),q(x.ref),x.br,q(x.d)].join(",")}).join("\n")}
+document.addEventListener("click",function(e){var t=e.target,a=t.getAttribute("data-a");if(!a)return;var id=t.getAttribute("data-id");
+if(a=="th"){var r=document.documentElement,dk=r.getAttribute("data-theme")=="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",dk?"light":"dark");return}
+if(a=="nav"){P=t.getAttribute("data-p");CF=null;ADD=null;ED=null;pg=0;SEL={};draw();return}
+if(a=="tb"){ADD=ADD?null:"new";draw();return}
+if(a=="ti"){IMP=!IMP;MSG="";draw();return}
+if(a=="ed"){ADD=id;draw();window.scrollTo(0,0);return}
+if(a=="pg"){pg=Math.max(0,pg+ +t.getAttribute("data-d"));draw();return}
+if(a=="sel"){if(t.checked)SEL[id]=1;else delete SEL[id];CF=null;draw();return}
+if(a=="sall"){var cs=document.querySelectorAll("[data-a=sel]");for(var i=0;i<cs.length;i++){var k=cs[i].getAttribute("data-id");if(t.checked)SEL[k]=1;else delete SEL[k]}CF=null;draw();return}
+if(a=="dl"){if(CF==id){var x=S.tx.filter(function(y){return y.id==id})[0];S.tx=S.tx.filter(function(y){return y.id!=id});log("Delete","Transaction",id,x?x.br:"");CF=null;done()}else{CF=id;draw()}return}
+if(a=="bd"){if(CF!="bulk"){CF="bulk";draw();return}var ids=Object.keys(SEL);S.tx=S.tx.filter(function(y){return!SEL[y.id]});log("Delete","Transaction","",own()?"":U().br,ids.length+" deleted: "+ids.slice(0,8).join(", "));SEL={};CF=null;done();return}
+if(a=="cp"){try{navigator.clipboard.writeText(csvOf(t.getAttribute("data-k")));t.textContent="Copied"}catch(x){t.textContent="Copy failed"}return}
+if(a=="sv"){var br=own()?$("cb").value:U().br,ty=$("ct").value,am=+$("ca").value,dt=$("cd").value||today(),rf=$("cr").value.trim(),ex=ADD&&ADD!="new"?S.tx.filter(function(y){return y.id==ADD})[0]:null;
+if(!br||!ty||!(am>0))return err("Choose a branch, service and a valid amount.");if(!rf)rf=nextRef();if(S.tx.some(function(y){return y.id==rf&&y!==ex}))return err("Duplicate reference "+rf+".");
+var o={id:rf,date:dt,br:br,type:ty,num:bro(br).nums[ty],amount:am,staff:U().n};Object.assign(o,calc(ty,am));if(ex)Object.assign(ex,o);else S.tx.push(o);log(ex?"Edit":"Capture","Transaction",rf,br,SV[ty]+" · "+fn(am)+" · "+o.status);ADD=null;done();return}
+if(a=="imp"){doImp();return}
+if(a=="de"){ED={d:t.getAttribute("data-d"),b:t.getAttribute("data-b")};draw();window.scrollTo(0,0);return}
+if(a=="dc"){ED=null;draw();return}
+if(a=="ds"){var rc=$("dr").value,rb=$("db").value,cm=$("dm").value.trim();if(rc===""||rb==="")return err("Enter reported commission and balance.");var ex2=dayExp(ED.d,ED.b),eb=r2(prevBal(ED.d,ED.b)+ex2);if((Math.abs(rc-ex2)>.01||Math.abs(rb-eb)>.01)&&!cm)return err("A comment is required when there is a difference.");
+S.bal[ED.d+"|"+ED.b]={rc:r2(+rc),rb:r2(+rb),cm:cm,by:U().n};log("Daily","Daily balance",ED.d,ED.b,"Reported "+m2(rc)+" / balance "+m2(rb));ED=null;done();return}
+if(a=="gs"){var m=$("sm").value;if(m){genSt(m);done()}return}
+if(a=="fs"){var s=S.st.filter(function(y){return y.id==id})[0];if(s){s.status="Final";log("Statement","Statement",s.m,s.b,"Finalised");done()}return}
+if(a=="ri"){doRules();return}
+if(a=="rr"){resetRules();recalc();log("Rules","Rules","",""," Supplied schedule restored");done();return}
+if(a=="ba"){var nm=$("bn").value.trim(),cd=$("bc").value.trim().toUpperCase(),nums={},used={};S.br.forEach(function(b){TY.forEach(function(y){used[b.nums[y]]=1})});if(!nm||!cd)return err("Name and code are required.");if(bro(cd))return err("That code is already in use.");
+for(var i=0;i<4;i++){var v=$("n"+i).value.trim();if(!/^09[89]\d{7}$/.test(v))return err("Each number must be ten digits starting with 098 or 099.");if(used[v])return err("Number "+v+" is already in use.");used[v]=1;nums[TY[i]]=v}
+S.br.push({name:nm,code:cd,loc:$("bl").value.trim(),mgr:$("bm").value.trim(),nums:nums});log("Branch","Branch",cd,cd,"Created "+nm);done();return}
+if(a=="bx"){if(S.tx.some(function(y){return y.br==id})){CF=null;alert_("Branch has transactions and cannot be deleted.");return}if(CF==id){S.br=S.br.filter(function(b){return b.code!=id});log("Branch","Branch",id,id,"Deleted");CF=null;done()}else{CF=id;draw()}return}
+if(a=="ia"){var em=$("ie").value.trim(),ro=$("ir").value,bb=$("ib").value;if(!/@/.test(em))return err("Enter a valid email.");if(ro!="owner"&&!bb)return err("Choose a branch.");S.inv.push({id:"I"+Date.now(),email:em,role:ro,br:ro=="owner"?"":bb,status:"Pending",by:U().n});log("Access","Invitation",em,bb,"Invited as "+ro);done();return}
+if(a=="is"||a=="ic"){var v2=S.inv.filter(function(y){return y.id==id})[0];if(!v2)return;if(a=="is"){S.users.push({n:v2.email.split("@")[0],role:v2.role,br:v2.br});v2.status="Applied";log("Access","Invitation",v2.email,v2.br,"Applied on first sign-in")}else{v2.status="Cancelled";log("Access","Invitation",v2.email,v2.br,"Cancelled")}done();return}});
+function alert_(m){CF=null;draw();err(m)}
+document.addEventListener("input",function(e){var i=e.target.id,v=e.target.value,m={fq:"q",fb:"b",ft:"t",fs:"s"}[i];
+if(m){F[m]=v;pg=0;SEL={};CF=null;draw();return}
+if(i=="fa"||i=="fl"){LG[i=="fa"?"a":"q"]=v;draw();return}
+if(i=="who"){S.me=+v;ADD=null;ED=null;SEL={};CF=null;done();return}
+if(i=="ct"||i=="ca")prev($("ct").value,+$("ca").value,"mp");
+if(i=="xt"||i=="xa")prev($("xt").value,+$("xa").value,"xp");
+if(i=="pf"||i=="pt"){PR[i=="pf"?"f":"t"]=v;draw()}
+if(i=="pdf"||i=="pdt"){PD[i=="pdf"?"f":"t"]=v;draw()}});
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}
+if(!S||!S.rules){seed();save()}
+draw();
+</script>
+</body>
+</html>
